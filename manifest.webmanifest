@@ -3,7 +3,6 @@
   "short_name": "Cose belle",
   "description": "Un piccolo cielo dove scrivere, disegnare, ascoltare. Senza dover diventare nulla.",
   "lang": "it",
-  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
