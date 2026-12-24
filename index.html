@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<!-- Niente può uscire da qui: il browser stesso blocca ogni richiesta verso altri siti. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Piccole cose belle</title>
+<meta name="description" content="Un piccolo cielo dove scrivere, disegnare, ascoltare. Senza dover diventare nulla.">
+<meta name="theme-color" content="#060818">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone/icona-192.png">
+<link rel="apple-touch-icon" href="icone/icona-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" href="font/fell-corsivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<canvas id="cielo" aria-hidden="true"></canvas>
+
+<header>
+  <a id="torna" href="#/" hidden>Il cielo</a>
+  <button id="suono-attivo" aria-label="Ferma il suono" title="Ferma il suono" hidden><span class="barre" aria-hidden="true"><i></i><i></i><i></i></span></button>
+</header>
+
+<main>
+  <section id="casa" class="stanza">
+    <h1>Piccole cose belle</h1>
+    <button id="luna" aria-label="La luna"></button>
+    <p id="frase"></p>
+    <nav aria-label="Costellazioni">
+      <a href="#/pensieri" data-figura="penna"><span>I miei pensieri</span></a>
+      <a href="#/creativo" data-figura="pennello"><span>Il mio spazio creativo</span></a>
+      <a href="#/frequenze" data-figura="lira"><span>Frequenze</span></a>
+      <a href="#/cose" data-figura="soffione"><span>Piccole cose belle</span></a>
+      <a href="#/sento" data-figura="cuore"><span>Come mi sento</span></a>
+    </nav>
+  </section>
+
+  <section id="pensieri" class="stanza">
+    <h2 tabindex="-1">I miei pensieri</h2>
+    <div class="quaderno" data-vista="indice">
+      <div class="foglio-indice">
+        <div class="azioni">
+          <a class="tasto" href="#/pensieri/nuovo">Nuova pagina</a>
+          <a class="tasto lieve" href="#/custodia">Copia di sicurezza</a>
+        </div>
+        <ol id="indice"></ol>
+        <p id="indice-vuoto" hidden>Il quaderno è bianco. Sta bene anche così.</p>
+      </div>
+      <div class="foglio-pagina">
+        <p class="testa"><span id="data-pagina"></span><span id="stato-pagina" role="status"></span></p>
+        <textarea id="scrittura" aria-label="Il tuo pensiero" autocapitalize="sentences"></textarea>
+        <div class="azioni">
+          <button class="tasto" id="salva-pensiero">Salva</button>
+          <button class="tasto lieve" id="elimina-pensiero" hidden>Elimina</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="creativo" class="stanza">
+    <h2 tabindex="-1">Il mio spazio creativo</h2>
+    <div id="studio">
+      <div class="azioni">
+        <button class="tasto" id="salva-disegno">Salva</button>
+        <button class="tasto" id="nuovo-foglio">Nuovo foglio</button>
+        <a class="tasto" href="#/creativo/raccolta">Raccolta</a>
+      </div>
+      <div id="posto-tela"><canvas id="tela" aria-label="Foglio da disegno"></canvas></div>
+      <div class="strumenti">
+        <div id="colori" role="group" aria-label="Colori">
+          <label class="colore altro" title="un altro colore"><input type="color" id="altro-colore" value="#ffb3a7" aria-label="Un altro colore"></label>
+        </div>
+        <div class="riga">
+          <span class="punta" aria-hidden="true"><i id="punta"></i></span>
+          <input type="range" id="misura" min="1" max="60" aria-label="Dimensione del tratto">
+          <button class="tasto" id="gomma" aria-pressed="false">Gomma</button>
+          <button class="tasto" id="annulla" disabled>Annulla</button>
+          <button class="tasto" id="svuota">Svuota</button>
+        </div>
+      </div>
+    </div>
+    <div id="raccolta" hidden>
+      <ul id="disegni"></ul>
+      <p id="raccolta-vuota" hidden>Qui non c’è ancora nessun disegno.</p>
+      <p class="verso-copia"><a class="tasto lieve" href="#/custodia">Copia di sicurezza</a></p>
+    </div>
+  </section>
+
+  <section id="frequenze" class="stanza">
+    <h2 tabindex="-1">Frequenze</h2>
+    <div class="comandi">
+      <button id="suona" aria-label="Ascolta"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="via" d="M19 14.5v19l15-9.5z"/><path class="stop" d="M18 15v18M30 15v18"/></svg></button>
+      <fieldset id="suoni"><legend class="nascosto">Suono</legend></fieldset>
+      <label class="volume"><span>Volume</span><input type="range" id="volume" min="0" max="100"></label>
+    </div>
+  </section>
+
+  <section id="cose" class="stanza">
+    <h2 tabindex="-1">Piccole cose belle</h2>
+    <p id="cosa" role="status"></p>
+    <button id="soffia"><span>Soffia</span></button>
+  </section>
+
+  <section id="sento" class="stanza">
+    <h2 tabindex="-1">Come mi sento</h2>
+    <p class="invito">Solo se ti va. Non viene salvato nulla.</p>
+    <ul id="umori"></ul>
+    <button class="tasto" id="cielo-quieto" hidden>Riporta il cielo com’era</button>
+    <div id="umore-risposta">
+      <div id="umore-figura"></div>
+      <p id="umore-testo" role="status"></p>
+      <button class="tasto" id="umore-altro">Torna ai simboli</button>
+    </div>
+  </section>
+
+  <section id="custodia" class="stanza">
+    <h2 tabindex="-1">Copia di sicurezza</h2>
+    <div class="copia">
+      <p>Pensieri e disegni vivono solo su questo dispositivo. Qui puoi metterli in un file, da tenere dove vuoi: se cambi telefono, li ritrovi.</p>
+      <button class="tasto" id="copia-prepara">Prepara la copia</button>
+      <div id="copia-pronta" hidden>
+        <p id="copia-conto" role="status"></p>
+        <div class="azioni">
+          <button class="tasto" id="copia-condividi">Condividi</button>
+          <button class="tasto" id="copia-salva">Salva sul dispositivo</button>
+        </div>
+        <p class="nota">Chi ha il file può leggerlo: tienilo in un posto tuo.</p>
+      </div>
+      <p class="nota" id="copia-ultima"></p>
+      <label class="tasto">Riporta una copia<input class="nascosto" type="file" id="copia-file" accept=".html,text/html"></label>
+      <p class="nota">Si aggiunge a quello che c’è già, senza sostituire nulla.</p>
+    </div>
+  </section>
+</main>
+
+<div id="avviso" role="status"></div>
+<noscript>Per accendere il cielo serve JavaScript.</noscript>
+</body>
+</html>
