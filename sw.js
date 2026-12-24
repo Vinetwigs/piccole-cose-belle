@@ -1,6 +1,6 @@
 // Questo codice deve cambiare a ogni modifica dell'app: è ciò che fa arrivare la versione nuova a chi l'ha già installata.
 // `node --test` si accorge se è rimasto indietro e scrive la riga giusta da incollare qui.
-const VERSIONE = 'cielo-e1766c37';
+const VERSIONE = 'cielo-fb289f9a';
 const FILE = [
   './', 'style.css', 'manifest.webmanifest',
   'js/app.js', 'js/cielo.js', 'js/comune.js', 'js/conigli.js', 'js/costellazioni.js', 'js/custodia.js', 'js/dati.js', 'js/disegno.js', 'js/frequenze.js', 'js/parole.js', 'js/pensieri.js', 'js/soffione.js', 'js/umore.js', 'js/unisci.js',
